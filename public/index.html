@@ -26,6 +26,24 @@
   <link rel="stylesheet" type="text/css" href="stylesheets/endgame-masteries.css">
   <link rel="stylesheet" type="text/css" href="stylesheets/tooltips.css">
   <link rel="stylesheet" type="text/css" href="stylesheets/vis-network.css">
+  <script>
+    if (window.Capacitor && window.Capacitor.getPlatform() === "ios") {
+      document.documentElement.classList.add("capacitor-ios");
+      const viewport = document.createElement("meta");
+      viewport.name = "viewport";
+      viewport.content = "width=device-width, initial-scale=1, viewport-fit=cover";
+      document.head.appendChild(viewport);
+
+      const stylesheet = document.createElement("link");
+      stylesheet.rel = "stylesheet";
+      stylesheet.href = "stylesheets/ios-app.css";
+      document.head.appendChild(stylesheet);
+
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll("video").forEach(video => { video.playsInline = true; });
+      });
+    }
+  </script>
 </head>
 
 <body>

@@ -1,0 +1,52 @@
+name: Build iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+        run: npm ci
+      - name: Build web assets and sync iOS
+        run: npm run ios:sync
+      - name: Build unsigned iOS app
+        run: |
+          xcodebuild -version
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath ios/build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+      - name: Package IPA
+        run: |
+          app=ios/build/Build/Products/Release-iphoneos/App.app
+          test -f "$app/public/index.html"
+          mkdir -p Payload
+          ditto "$app" Payload/App.app
+          zip -qry ADEChinese-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ADEChinese-unsigned
+          path: ADEChinese-unsigned.ipa
+          if-no-files-found: error

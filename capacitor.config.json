@@ -1,0 +1,9 @@
+{
+  "appId": "com.mushduck.ADEChinese",
+  "appName": "反物质维度：终局",
+  "webDir": "dist",
+  "ios": {
+    "contentInset": "never",
+    "allowsLinkPreview": false
+  }
+}

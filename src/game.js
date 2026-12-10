@@ -1,4 +1,5 @@
 import TWEEN from "tween.js";
+import { Capacitor } from "@capacitor/core";
 
 import { ElectronRuntime, SteamRuntime } from "@/steam";
 
@@ -2057,7 +2058,7 @@ export function setHoldingR(x) {
 }
 
 export function browserCheck() {
-  return supportedBrowsers.test(navigator.userAgent);
+  return Capacitor.getPlatform() === "ios" || supportedBrowsers.test(navigator.userAgent);
 }
 
 export function init() {

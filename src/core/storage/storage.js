@@ -7,6 +7,11 @@ import { decimalMigration } from "./decimal-migrations";
 
 import { deepmergeAll } from "@/utility/deepmerge";
 
+import { Capacitor } from "@capacitor/core";
+import { Clipboard } from "@capacitor/clipboard";
+import { Directory, Encoding, Filesystem } from "@capacitor/filesystem";
+import { Share } from "@capacitor/share";
+
 export const BACKUP_SLOT_TYPE = {
   ONLINE: 0,
   OFFLINE: 1,
@@ -346,8 +351,18 @@ export const GameStorage = {
     this.saveToBackup(targetSlot, player.backupTimer);
   },
 
-  export() {
-    copyToClipboard(this.exportModifiedSave());
+  async export() {
+    const save = this.exportModifiedSave();
+    if (Capacitor.getPlatform() === "ios") {
+      try {
+        await Clipboard.write({ string: save });
+      } catch {
+        GameUI.notify.error("无法复制存档，请尝试导出为文件");
+        return;
+      }
+    } else {
+      copyToClipboard(save);
+    }
     GameUI.notify.info("已将当前存档导出到剪贴板");
   },
 
@@ -367,8 +382,7 @@ export const GameStorage = {
     const save = this.exportModifiedSave();
     download(
       `AD Save, Slot ${GameStorage.currentSlot + 1}${saveFileName} #${player.options.exportedFileCount} \
-(${this.exportDateString}).txt`, save);
-    GameUI.notify.info("成功将文件下载到你的设备上");
+(${this.exportDateString}).txt`, save, "成功将文件下载到你的设备上");
   },
 
   exportBackupsAsFile() {
@@ -381,8 +395,7 @@ export const GameStorage = {
     backupData.time = GameSaveSerializer.deserialize(localStorage.getItem(this.backupTimeKey(this.currentSlot)));
     download(
       `AD Save Backups, Slot ${GameStorage.currentSlot + 1} #${player.options.exportedFileCount} \
-(${this.exportDateString}).txt`, GameSaveSerializer.serialize(backupData));
-    GameUI.notify.info("存档备份文件已成功下载至你的电脑");
+(${this.exportDateString}).txt`, GameSaveSerializer.serialize(backupData), "存档备份文件已成功下载至你的电脑");
   },
 
   importBackupsFromFile(importText) {
@@ -622,7 +635,24 @@ export const GameStorage = {
   }
 };
 
-function download(filename, text) {
+async function download(filename, text, successMessage) {
+  if (Capacitor.getPlatform() === "ios") {
+    try {
+      const path = "save-exports/" + filename.replace(/[\\/:]/gu, "_");
+      const { uri } = await Filesystem.writeFile({
+        path,
+        data: text,
+        directory: Directory.Cache,
+        encoding: Encoding.UTF8,
+        recursive: true,
+      });
+      await Share.share({ files: [uri] });
+    } catch {
+      GameUI.notify.error("无法分享存档文件，请重试");
+    }
+    return;
+  }
+
   const pom = document.createElement("a");
   pom.setAttribute("href", `data:text/plain;charset=utf-8,${encodeURIComponent(text)}`);
   pom.setAttribute("download", filename);
@@ -634,4 +664,5 @@ function download(filename, text) {
   } else {
     pom.click();
   }
+  GameUI.notify.info(successMessage);
 }
