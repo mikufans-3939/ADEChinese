@@ -2026,7 +2026,7 @@ export function simulateTime(seconds, real, fast) {
   }
 }
 
-window.onload = function() {
+function finishGameStartup() {
   const supportedBrowser = browserCheck();
   GameUI.initialized = supportedBrowser;
   ui.view.initialized = supportedBrowser;
@@ -2039,7 +2039,9 @@ window.onload = function() {
     document.getElementById("loading").style.display = "none";
     document.getElementById("browser-warning").style.display = "flex";
   }
-};
+}
+
+if (Capacitor.getPlatform() !== "ios") window.onload = finishGameStartup;
 
 window.onfocus = function() {
   setShiftKey(false);
@@ -2081,6 +2083,7 @@ export function init() {
   GameStorage.save();
   Tabs.all.find(t => t.config.id === player.options.lastOpenTab).show(true);
   Payments.init();
+  if (Capacitor.getPlatform() === "ios") finishGameStartup();
 }
 
 window.tweenTime = 0;

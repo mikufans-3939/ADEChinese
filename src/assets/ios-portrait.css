@@ -516,6 +516,27 @@ html.ios-mobile-layout body {
 
 .ios-mobile-layout .c-modal button { white-space: normal; }
 
+.ios-mobile-layout .l-prologue-container {
+  height: 100dvh;
+  padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+}
+
+.ios-mobile-layout .l-prologue-container .l-intro-options {
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ios-mobile-layout .l-prologue-container .l-intro-options-spacing {
+  margin: 0;
+}
+
+.ios-mobile-layout .l-prologue-container :is(
+  .l-intro-text, .l-intro-text--alternate, .l-logo-color-one, .l-logo-color-two, .l-logo-color-three
+) {
+  margin-inline: 0;
+  font-size: clamp(22px, 10vw, 52px);
+}
+
 .ios-mobile-layout .general-tooltip {
   max-width: 85vw;
   pointer-events: none;

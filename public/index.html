@@ -10,7 +10,15 @@
   </script>
   <link rel="icon" type="image/png" href="icon.png">
   <meta name="Antimatter Dimensions: Endgame" content="A game about huge numbers and watching them go up... but with more stuff than vanilla." >
-  <link href="https://fonts.googleapis.com/css?family=PT+Mono" rel="stylesheet">
+  <script>
+    const nativeIOS = window.Capacitor?.getPlatform?.() === "ios" || Boolean(window.webkit?.messageHandlers?.bridge);
+    if (!nativeIOS) {
+      const font = document.createElement("link");
+      font.rel = "stylesheet";
+      font.href = "https://fonts.googleapis.com/css?family=PT+Mono";
+      document.head.appendChild(font);
+    }
+  </script>
   <link rel="stylesheet" type="text/css" href="stylesheets/fontawesome/css/all.css">
   <link rel="stylesheet" type="text/css" href="stylesheets/codemirror/codemirror.css">
   <link rel="stylesheet" type="text/css" href="stylesheets/codemirror/show-hint.css">
@@ -27,7 +35,7 @@
   <link rel="stylesheet" type="text/css" href="stylesheets/tooltips.css">
   <link rel="stylesheet" type="text/css" href="stylesheets/vis-network.css">
   <script>
-    if (window.Capacitor && window.Capacitor.getPlatform() === "ios") {
+    if (nativeIOS) {
       document.documentElement.classList.add("capacitor-ios");
       const viewport = document.createElement("meta");
       viewport.name = "viewport";
@@ -42,6 +50,14 @@
       document.addEventListener("DOMContentLoaded", () => {
         document.querySelectorAll("video").forEach(video => { video.playsInline = true; });
       });
+
+      window.addEventListener("error", event => {
+        if (window.GameUI?.initialized || !(event.filename || event.target?.tagName === "SCRIPT")) return;
+        const failure = document.getElementById("ios-startup-error");
+        if (!failure) return;
+        document.getElementById("loading").style.display = "none";
+        failure.hidden = false;
+      }, true);
     }
   </script>
 </head>
@@ -53,6 +69,9 @@
     反物质维度的超级模组！
   </div>
   <div id="loading"></div>
+  <div id="ios-startup-error" role="alert" hidden>
+    <p>游戏启动失败。请退出 App 后重新打开。</p>
+  </div>
   <div id="ui"></div>
   <div id="background-animations">
     <div class="videocontainer videocontainer--background">

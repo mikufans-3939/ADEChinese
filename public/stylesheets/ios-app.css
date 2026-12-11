@@ -6,3 +6,15 @@ html.capacitor-ios,
 .capacitor-ios body {
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
+
+.capacitor-ios #ios-startup-error:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background-color: #181c26;
+  color: #ffffff;
+  font: 16px system-ui, sans-serif;
+}
