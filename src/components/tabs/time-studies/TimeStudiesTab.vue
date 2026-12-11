@@ -1,4 +1,5 @@
 <script>
+import MobileTreeViewport from "@/components/ui-modes/mobile/MobileTreeViewport";
 import { STUDY_TREE_LAYOUT_TYPE, TimeStudyTreeLayout } from "./time-study-tree-layout";
 
 import DilationTimeStudy from "./DilationTimeStudy";
@@ -14,6 +15,7 @@ import TriadTimeStudy from "./TriadTimeStudy";
 export default {
   name: "TimeStudiesTab",
   components: {
+    MobileTreeViewport,
     PrimaryButton,
     NormalTimeStudy,
     ECTimeStudy,
@@ -156,8 +158,9 @@ export default {
         导入时间研究树
       </PrimaryButton>
     </div>
-    <div
-      class="l-time-study-tree l-time-studies-tab__tree"
+    <MobileTreeViewport>
+      <div
+        class="l-time-study-tree l-time-studies-tab__tree"
       :style="treeStyleObject"
     >
       <component
@@ -187,7 +190,8 @@ export default {
           :is-enslaved="isEnslaved"
         />
       </svg>
-    </div>
+      </div>
+    </MobileTreeViewport>
   </div>
 </template>
 

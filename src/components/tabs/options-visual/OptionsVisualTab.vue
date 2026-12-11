@@ -1,4 +1,5 @@
 <script>
+import { toggleMobileLayout } from "@/utils/mobile-ui";
 import ExpandingControlBox from "@/components/ExpandingControlBox";
 import OpenModalHotkeysButton from "@/components/OpenModalHotkeysButton";
 import OptionsButton from "@/components/OptionsButton";
@@ -57,6 +58,7 @@ export default {
     },
   },
   methods: {
+    toggleMobileLayout,
     update() {
       const options = player.options;
       this.theme = Theme.currentName();
@@ -73,6 +75,14 @@ export default {
 
 <template>
   <div class="l-options-tab">
+    <OptionsButton
+      v-if="$mobileUI.isIOS"
+      class="o-primary-btn--option"
+      :aria-pressed="$mobileUI.enabled"
+      @click="toggleMobileLayout"
+    >
+      移动端竖屏布局 · {{ $mobileUI.enabled ? "开启" : "关闭" }}
+    </OptionsButton>
     <div class="l-options-grid">
       <div class="l-options-grid__row">
         <OptionsButton

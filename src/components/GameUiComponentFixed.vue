@@ -86,7 +86,7 @@ export default {
       id="notification-container"
       class="l-notification-container"
     />
-    <HowToPlay :style="hideIfMatoFullscreen" />
+    <HowToPlay v-if="!$mobileUI.isPortraitMobile" :style="hideIfMatoFullscreen" />
     <TimeTheoremShop
       v-if="view.subtab === 'studies'"
       class="l-time-studies-tab__tt-shop"
@@ -96,12 +96,12 @@ export default {
       class="l-endgame-masteries-tab__es-shop"
     />
     <ModernSidebar
-      v-if="view.newUI && view.theme !== 'S12'"
+      v-if="view.newUI && view.theme !== 'S12' && !$mobileUI.isPortraitMobile"
       :style="hideIfMatoFullscreen"
     />
-    <SaveTimer :style="hideIfMatoFullscreen" />
+    <SaveTimer v-if="!$mobileUI.isPortraitMobile" :style="hideIfMatoFullscreen" />
     <SpeedrunStatus :style="hideIfMatoFullscreen" />
-    <template v-if="view.theme !== 'S12'">
+    <template v-if="view.theme !== 'S12' || $mobileUI.isPortraitMobile">
       <ModalProgressBar v-if="view.modal.progressBar" />
       <CelestialQuoteModal
         v-else-if="view.quotes.current"

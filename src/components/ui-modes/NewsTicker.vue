@@ -18,12 +18,13 @@ export default {
     this.recentTickers = [];
   },
   mounted() {
-    //我改的
-    document.addEventListener("visibilitychange", () => this.restart());
+    document.addEventListener("visibilitychange", this.restart);
     window.showMessage = this.showMessage;
     this.restart();
   },
   beforeDestroy() {
+    document.removeEventListener("visibilitychange", this.restart);
+    clearTimeout(this.restartTimeout);
     this.clearTimeouts();
     if (window.showMessage === this.showMessage) delete window.showMessage;
   },
@@ -41,8 +42,9 @@ export default {
       this.enableAnimation = player.options.news.includeAnimated;
     },
     restart() {
+      clearTimeout(this.restartTimeout);
       if (!GameUI.initialized) {
-        setTimeout(this.restart.bind(this), 100);
+        this.restartTimeout = setTimeout(this.restart, 100);
         return;
       }
       this.clearTimeouts();

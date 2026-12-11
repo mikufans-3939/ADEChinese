@@ -3,6 +3,7 @@ import BackgroundAnimations from "@/components/BackgroundAnimations";
 import ClassicUi from "@/components/ui-modes/classic/ClassicUi";
 import GameUiComponentFixed from "@/components/GameUiComponentFixed";
 import ModernUi from "@/components/ui-modes/modern/ModernUi";
+import MobilePortraitUi from "@/components/ui-modes/mobile/MobilePortraitUi";
 import TabComponents from "@/components/tabs";
 
 import S12DesktopIcons from "@/components/ui-modes/s12/DesktopIcons";
@@ -20,6 +21,7 @@ export default {
     ...TabComponents,
     ClassicUi,
     ModernUi,
+    MobilePortraitUi,
     GameUiComponentFixed,
     BackgroundAnimations,
     S12Ui,
@@ -34,11 +36,12 @@ export default {
       return this.view.theme === "S12";
     },
     uiLayout() {
+      if (this.$mobileUI.isPortraitMobile) return "MobilePortraitUi";
       if (this.isThemeS12) return "S12Ui";
       return this.view.newUI ? "ModernUi" : "ClassicUi";
     },
     containerClass() {
-      return this.view.newUI ? "new-ui" : "old-ui";
+      return this.$mobileUI.isPortraitMobile || this.view.newUI ? "new-ui" : "old-ui";
     },
     page() {
       const subtab = Tabs.current[this.$viewModel.subtab];
@@ -79,7 +82,7 @@ export default {
           class="c-game-tab"
         />
       </component>
-      <S12DesktopIcons v-if="isThemeS12" />
+      <S12DesktopIcons v-if="isThemeS12 && !$mobileUI.isPortraitMobile" />
       <link
         v-if="view.theme !== 'Normal'"
         type="text/css"
@@ -87,9 +90,9 @@ export default {
         :href="themeCss"
       >
     </div>
-    <GameUiComponentFixed v-if="!isThemeS12" />
+    <GameUiComponentFixed v-if="!isThemeS12 || $mobileUI.isPortraitMobile" />
     <BackgroundAnimations v-if="!isThemeS12" />
-    <S12UiFixed v-if="isThemeS12" />
+    <S12UiFixed v-if="isThemeS12 && !$mobileUI.isPortraitMobile" />
   </div>
 </template>
 

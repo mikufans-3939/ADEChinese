@@ -36,7 +36,7 @@ export default {
         : "";
     },
     showPercentage() {
-      return player.options.showHintText.showPercentage || ui.view.shiftDown;
+      return this.$mobileUI.isPortraitMobile || player.options.showHintText.showPercentage || ui.view.shiftDown;
     },
 
   },

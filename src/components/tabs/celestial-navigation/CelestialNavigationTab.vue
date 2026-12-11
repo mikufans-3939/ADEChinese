@@ -1,5 +1,6 @@
 <script>
 import svgPanZoom from "svg-pan-zoom";
+import { createTouchPanZoom } from "@/utils/touch-pan-zoom";
 
 import { CELESTIAL_NAV_DRAW_ORDER } from "@/core/secret-formula/celestials/navigation";
 
@@ -83,6 +84,7 @@ export default {
     );
   },
   mounted() {
+    const mobile = this.$mobileUI.isPortraitMobile;
     // eslint-disable-next-line no-unused-vars
     const panLimiter = function(oldPan, newPan) {
       // In the callback context, "this" is the svgPanZoom object.
@@ -93,27 +95,31 @@ export default {
       const topLimit = sizes.height - ((sizes.viewBox.y + sizes.viewBox.height) * sizes.realZoom);
       const bottomLimit = -sizes.viewBox.y * sizes.realZoom;
       return {
-        x: Math.max(leftLimit, Math.min(rightLimit, newPan.x)),
-        y: Math.max(topLimit, Math.min(bottomLimit, newPan.y))
+        x: mobile && leftLimit > rightLimit ? (leftLimit + rightLimit) / 2
+          : Math.max(leftLimit, Math.min(rightLimit, newPan.x)),
+        y: mobile && topLimit > bottomLimit ? (topLimit + bottomLimit) / 2
+          : Math.max(topLimit, Math.min(bottomLimit, newPan.y))
       };
     };
     this.panZoom = svgPanZoom(this.$refs.celestialNavigationSVG, {
       controlIconsEnabled: true,
       dblClickZoomEnabled: false,
-      center: false,
-      fit: false,
+      center: mobile,
+      fit: mobile,
       zoomScaleSensitivity: 0.3,
-      minZoom: 0.64,
+      minZoom: mobile ? 0.5 : 0.64,
       maxZoom: 1.5,
       beforePan: panLimiter,
+      customEventsHandler: mobile ? createTouchPanZoom() : null,
     });
-    if (CelestialNavigationViewportCache.pan) this.panZoom.pan(CelestialNavigationViewportCache.pan);
-    if (CelestialNavigationViewportCache.zoom) this.panZoom.zoom(CelestialNavigationViewportCache.zoom);
+    this.viewportCache = mobile ? MobileNavigationViewportCache : CelestialNavigationViewportCache;
+    if (this.viewportCache.pan) this.panZoom.pan(this.viewportCache.pan);
+    if (this.viewportCache.zoom) this.panZoom.zoom(this.viewportCache.zoom);
   },
   beforeDestroy() {
     if (this.panZoom) {
-      CelestialNavigationViewportCache.zoom = this.panZoom.getZoom();
-      CelestialNavigationViewportCache.pan = this.panZoom.getPan();
+      this.viewportCache.zoom = this.panZoom.getZoom();
+      this.viewportCache.pan = this.panZoom.getPan();
       this.panZoom.destroy();
       delete this.panZoom;
     }
@@ -141,6 +147,7 @@ export function cubicBezierArrayToPath(a, initialCommand = "M") {
   const parts = a.map(b => `C ${b.p1.x} ${b.p1.y} ${b.p2.x} ${b.p2.y} ${b.p3.x} ${b.p3.y}\n`);
   return prefix + parts.join("");
 }
+const MobileNavigationViewportCache = { pan: null, zoom: null };
 const CelestialNavigationViewportCache = {
   pan: { x: 125, y: 125 },
   zoom: 0.75,

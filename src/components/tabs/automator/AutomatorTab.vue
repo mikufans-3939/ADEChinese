@@ -87,7 +87,7 @@ export default {
         <SplitPane
           :min-percent="44"
           :default-percent="50"
-          split="vertical"
+          :split="$mobileUI.isPortraitMobile ? 'horizontal' : 'vertical'"
         >
           <template #paneL>
             <AutomatorEditor />

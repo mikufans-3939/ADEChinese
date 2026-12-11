@@ -1,0 +1,543 @@
+html.ios-mobile-layout,
+html.ios-mobile-layout body,
+.ios-mobile-layout #ui-container,
+.ios-mobile-layout #ui.c-game-ui {
+  width: 100%;
+  height: 100dvh;
+  min-width: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html.ios-mobile-layout body {
+  padding: 0;
+  -webkit-text-size-adjust: 100%;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ios-mobile-layout .mobile-portrait {
+  --mobile-ink: var(--color-text, #192134);
+  --mobile-paper: var(--color-base, #ffffff);
+  --mobile-accent: var(--color-good, #278857);
+  --mobile-line: color-mix(in srgb, var(--mobile-ink) 18%, transparent);
+  --mobile-surface: color-mix(in srgb, var(--mobile-ink) 5%, var(--mobile-paper));
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: 100vw;
+  max-width: 100%;
+  height: 100dvh;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--mobile-ink);
+  background-color: var(--mobile-paper);
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ios-mobile-layout :is(input, textarea, [contenteditable], .CodeMirror, .CodeMirror *) {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+.ios-mobile-layout :is(button, [role="button"], a) {
+  touch-action: manipulation;
+}
+
+.ios-mobile-layout .mobile-portrait > :not(.mobile-content) {
+  flex: none;
+}
+
+.ios-mobile-layout .mobile-rail {
+  display: flex;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+
+.ios-mobile-layout .mobile-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.ios-mobile-layout .mobile-rail > * {
+  flex: none;
+}
+
+.ios-mobile-layout .mobile-status {
+  padding-top: env(safe-area-inset-top);
+  background: var(--mobile-paper);
+}
+
+.ios-mobile-layout .mobile-status .c-news-ticker {
+  position: relative;
+  inset: auto;
+  width: auto;
+  height: 22px;
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--mobile-line);
+  line-height: 21px;
+  font-size: 11px;
+  overflow: hidden;
+}
+
+.ios-mobile-layout .mobile-status .c-news-line {
+  font-size: 11px;
+  line-height: 21px;
+}
+
+.ios-mobile-layout .mobile-resource {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px 142px 9px 14px;
+  text-align: left;
+}
+
+.ios-mobile-layout .mobile-resource__caption {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ios-mobile-layout .mobile-resource strong {
+  overflow: hidden;
+  line-height: 1.05;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ios-mobile-layout .mobile-resource__rate {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.ios-mobile-layout .mobile-portrait button:focus-visible {
+  outline: 2px solid var(--mobile-accent);
+  outline-offset: -2px;
+}
+
+.ios-mobile-layout :is(.mobile-status-tools button, .mobile-actions button, .mobile-subtabs button, .mobile-bottom-nav button) {
+  border: 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ios-mobile-layout .mobile-status-tools {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  translate: 0 -50%;
+  display: flex;
+  gap: 4px;
+}
+
+.ios-mobile-layout .mobile-status-tools button {
+  width: 38px;
+  height: 42px;
+  border: 1px solid var(--mobile-line);
+  border-radius: 12px;
+  font-size: 15px;
+  background: var(--mobile-surface);
+}
+
+.ios-mobile-layout .mobile-resource .o-save-timer {
+  position: static;
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  background: transparent;
+  font-size: 10px;
+  opacity: 0.72;
+}
+
+.ios-mobile-layout .mobile-prestige {
+  min-height: 0;
+  gap: 6px;
+  align-items: center;
+  padding: 2px 10px 6px;
+}
+
+.ios-mobile-layout .mobile-prestige > :is(.l-reality-button, .l-endgame-button) {
+  width: auto;
+  margin: 0;
+}
+
+.ios-mobile-layout .mobile-prestige :is(button, .c-reality-button, .c-endgame-button) {
+  width: max-content;
+  min-width: 92px;
+  max-width: 244px;
+  height: auto;
+  min-height: 40px;
+  padding: 4px 9px;
+  margin: 0;
+  border-radius: 9px;
+  line-height: 1.12;
+  font-size: 11px;
+}
+
+.ios-mobile-layout .mobile-prestige :is(.l-reality-button__contents, .l-endgame-button__contents) {
+  position: static;
+  width: auto;
+  height: auto;
+}
+
+.ios-mobile-layout .mobile-prestige .infotooltiptext {
+  display: none;
+}
+
+.ios-mobile-layout .mobile-subtabs {
+  gap: 4px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-block: 1px solid var(--mobile-line);
+  background: var(--mobile-surface);
+  white-space: nowrap;
+}
+
+.ios-mobile-layout .mobile-subtabs button {
+  padding: 0 11px;
+  border-bottom: 2px solid transparent;
+}
+
+.ios-mobile-layout .mobile-subtabs [aria-current="page"] {
+  border-color: var(--mobile-accent);
+  font-weight: 750;
+}
+
+.ios-mobile-layout .mobile-content {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  padding: 8px 10px 12px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ios-mobile-layout .mobile-content > .c-game-tab {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: 0;
+  padding-bottom: 0;
+}
+
+.ios-mobile-layout .mobile-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
+  padding: 3px 7px;
+  border-top: 1px solid var(--mobile-line);
+  background: var(--mobile-paper);
+}
+
+.ios-mobile-layout .mobile-actions--collapsed {
+  justify-content: flex-end;
+  min-height: 0;
+  padding-block: 2px;
+}
+
+.ios-mobile-layout .mobile-action-rail {
+  flex: 1 1 auto;
+  gap: 4px;
+}
+
+.ios-mobile-layout .mobile-actions :is(.mobile-action, .mobile-action-lock, .mobile-action-collapse) {
+  min-width: 38px;
+  min-height: 40px;
+  padding: 3px 6px;
+  border: 1px solid var(--mobile-line);
+  border-radius: 9px;
+  background: var(--mobile-surface);
+}
+
+.ios-mobile-layout .mobile-actions--collapsed .mobile-action-collapse {
+  min-height: 30px;
+  padding-inline: 10px;
+}
+
+.ios-mobile-layout .mobile-actions .mobile-action {
+  display: grid;
+  place-content: center;
+  min-width: 56px;
+  line-height: 1.1;
+}
+
+.ios-mobile-layout .mobile-action strong { font-size: 15px; }
+.ios-mobile-layout .mobile-action span { font-size: 10px; }
+
+.ios-mobile-layout .mobile-actions [aria-pressed="true"] {
+  border-color: var(--mobile-accent);
+  box-shadow: inset 0 0 0 1px var(--mobile-accent);
+}
+
+.ios-mobile-layout .mobile-bottom-nav {
+  min-height: calc(54px + env(safe-area-inset-bottom));
+  gap: 3px;
+  padding: 0 6px env(safe-area-inset-bottom);
+  border-top: 1px solid #ffffff2b;
+  color: #e8ecf6;
+  background: #151c2beb;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.ios-mobile-layout .mobile-bottom-nav button {
+  position: relative;
+  display: grid;
+  place-content: center;
+  gap: 3px;
+  min-width: 68px;
+  height: 54px;
+  padding: 0 5px;
+  border-top: 3px solid color-mix(in srgb, var(--tab-color) 65%, transparent);
+  border-radius: 0 0 9px 9px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.ios-mobile-layout .mobile-bottom-nav button i { font-size: 15px; }
+
+.ios-mobile-layout .mobile-bottom-nav [aria-current="page"] {
+  border-top-color: var(--tab-color);
+  color: var(--tab-color);
+  background: color-mix(in srgb, var(--tab-color) 13%, transparent);
+  font-weight: 750;
+}
+
+.ios-mobile-layout .mobile-nav-dot {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tab-color);
+}
+
+.ios-mobile-layout .mobile-content .l-dimension-single-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 58px;
+  margin-block: 5px;
+  padding: 5px 6px;
+  border: 1px solid var(--mobile-line);
+  border-radius: 10px;
+  background: var(--mobile-surface);
+  text-align: left;
+}
+
+.ios-mobile-layout .mobile-content .l-dimensions-container {
+  padding-inline: 0;
+}
+
+.ios-mobile-layout .l-dimension-single-row > :first-child {
+  display: block;
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.ios-mobile-layout .l-dimension-single-row > :first-child > div {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ios-mobile-layout .l-dimension-single-row .c-dim-row__large { font-size: 12px; }
+.ios-mobile-layout .l-dimension-single-row .c-dim-row__small { font-size: 10px; }
+
+.ios-mobile-layout .l-dimension-single-row .l-dim-row-multi-button-container {
+  display: flex;
+  flex: 0 0 clamp(110px, 37vw, 138px);
+  flex-wrap: wrap;
+  gap: 3px;
+  width: auto;
+  min-width: 0;
+}
+
+.ios-mobile-layout .l-dimension-single-row .l-dim-row-multi-button-container button {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 42px;
+  margin: 0;
+  padding: 4px;
+  border-radius: 8px;
+  line-height: 1.15;
+  white-space: normal;
+}
+
+.ios-mobile-layout .mobile-content :is(.modes-container, .resets-container, .c-subtab-option-container) {
+  width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ios-mobile-layout .mobile-content .modes-container {
+  gap: 5px;
+  padding: 0;
+}
+
+.ios-mobile-layout .mobile-content .resets-container {
+  height: auto;
+  gap: 8px;
+}
+
+.ios-mobile-layout .mobile-content .resets-container > * {
+  width: 100%;
+  min-width: 0;
+}
+
+.ios-mobile-layout .mobile-content .l-tickspeed-container--hidden {
+  display: none;
+}
+
+.ios-mobile-layout .mobile-content :is(
+  .l-challenge-grid, .l-infinity-upgrade-grid, .l-reality-upgrade-grid__row, .l-eternity-upgrades-grid__row,
+  .l-endgame-upgrade-grid__row, .l-resurgence-upgrade-grid__row, .l-divinity-upgrade-grid__row,
+  .l-celestial-infinity-upgrades-grid__row, .l-celestial-eternity-upgrades-grid__row,
+  .l-eternity-milestone-grid__row, .l-endgame-milestone-grid__row, .l-divinity-milestone-grid__row,
+  .l-options-grid__row
+) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  justify-items: stretch;
+}
+
+.ios-mobile-layout .mobile-content :is(
+  .l-challenge-grid, .l-infinity-upgrade-grid, .l-reality-upgrade-grid__row, .l-eternity-upgrades-grid__row,
+  .l-endgame-upgrade-grid__row, .l-resurgence-upgrade-grid__row, .l-divinity-upgrade-grid__row,
+  .l-celestial-infinity-upgrades-grid__row, .l-celestial-eternity-upgrades-grid__row,
+  .l-eternity-milestone-grid__row, .l-endgame-milestone-grid__row, .l-divinity-milestone-grid__row,
+  .l-options-grid__row
+) > * {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ios-mobile-layout .l-challenge-grid__cell > *,
+.ios-mobile-layout .c-infinity-upgrade-grid__column button {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ios-mobile-layout .mobile-content .l-achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  gap: 5px;
+}
+
+.ios-mobile-layout .l-achievement-grid__row { display: contents; }
+
+.ios-mobile-layout .l-achievement-grid .l-achievement-grid__cell {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  background-size: cover;
+  overflow-wrap: anywhere;
+}
+
+.ios-mobile-layout .mobile-content .l-autobuyers-tab,
+.ios-mobile-layout .mobile-content .l-autobuyer-grid__row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+
+.ios-mobile-layout .l-autobuyers-tab :is(.l-autobuyer-box, .l-autobuyer-box__autobuyers-internal, .l-autobuyer-grid) {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ios-mobile-layout .l-autobuyers-tab input:not([type="checkbox"]):not([type="range"]),
+.ios-mobile-layout .c-modal :is(textarea, input:not([type="checkbox"]):not([type="range"])) {
+  min-height: 36px;
+  max-width: 100%;
+  font-size: 16px;
+}
+
+.ios-mobile-layout .c-modal.l-modal {
+  min-width: 0;
+  max-width: 92vw;
+  max-height: 82dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+
+.ios-mobile-layout .c-modal button { white-space: normal; }
+
+.ios-mobile-layout .general-tooltip {
+  max-width: 85vw;
+  pointer-events: none;
+}
+
+.ios-mobile-layout .mobile-content .c-automator-tab {
+  width: 100%;
+  min-width: 0;
+}
+
+.ios-mobile-layout .mobile-content .c-automator-split-pane { height: 80dvh; }
+
+.ios-mobile-layout .mobile-content .l-celestial-navigation {
+  width: 100%;
+  height: min(420px, 56dvh);
+  touch-action: none;
+}
+
+.ios-mobile-layout .mobile-content .mobile-tree-viewport {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+}

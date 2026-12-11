@@ -1,4 +1,5 @@
 <script>
+import MobileTreeViewport from "@/components/ui-modes/mobile/MobileTreeViewport";
 import { MASTERY_TREE_LAYOUT_TYPE, EndgameMasteryTreeLayout } from "./endgame-mastery-tree-layout";
 
 import PermanentEndgameMastery from "./PermanentEndgameMastery";
@@ -9,6 +10,7 @@ import EndgameMasteryConnection from "./EndgameMasteryConnection";
 export default {
   name: "EndgameMasteryTab",
   components: {
+    MobileTreeViewport,
     PrimaryButton,
     NormalEndgameMastery,
     PermanentEndgameMastery,
@@ -126,8 +128,9 @@ export default {
         导入终局专精树
       </PrimaryButton>
     </div>
-    <div
-      class="l-endgame-mastery-tree l-endgame-masteries-tab__tree"
+    <MobileTreeViewport>
+      <div
+        class="l-endgame-mastery-tree l-endgame-masteries-tab__tree"
       :style="treeStyleObject"
     >
       <component
@@ -146,7 +149,8 @@ export default {
           :setup="setup"
         />
       </svg>
-    </div>
+      </div>
+    </MobileTreeViewport>
   </div>
 </template>
 
